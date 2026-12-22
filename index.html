@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>VOID//BLUE — DEEP SPACE OBSERVATION RECORD</title>
+<meta name="description" content="VOID//BLUE — 深宇宙観測記録。黒と青の宇宙に漂う観測所のキャラクター紹介サイト。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2716%27 fill=%27%232e7cff%27/%3E%3Cellipse cx=%2732%27 cy=%2732%27 rx=%2729%27 ry=%2710%27 fill=%27none%27 stroke=%27%239ad7ff%27 stroke-width=%273%27 transform=%27rotate(-16 32 32)%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-theme="night">
+
+<!-- ======= ENTRY OVERLAY ======= -->
+<div id="entry" class="entry" hidden>
+  <div class="entry-stars" aria-hidden="true"></div>
+  <div class="entry-meta entry-meta-tl">VOID//BLUE — ENTRY GATE</div>
+  <div class="entry-meta entry-meta-tr">SECTOR 00 / DEEP SPACE</div>
+  <div class="entry-meta entry-meta-bl">AUTHOR : PANDA</div>
+  <div class="entry-meta entry-meta-br">EST. 2026 — OBSERVATION RECORD</div>
+  <button id="entrySkip" class="entry-skip" type="button">SKIP ✧</button>
+
+  <div class="pass-wrap">
+    <div id="passCard" class="pass-card">
+      <div class="pass-head">
+        <span class="pass-logo">VOID<em>//</em>BLUE</span>
+        <span class="pass-kind">CREW PASS</span>
+      </div>
+      <p class="pass-sub">DEEP SPACE OBSERVATION RECORD</p>
+      <div class="pass-orbit" aria-hidden="true"><span class="pass-planet"></span><span class="pass-ring"></span></div>
+      <label class="pass-field">
+        <span>OBSERVER NAME <small>観測者名（任意）</small></span>
+        <input id="passName" type="text" maxlength="24" placeholder="YOUR NAME" autocomplete="off">
+      </label>
+      <div class="pass-row">
+        <div class="pass-field pass-field-static">
+          <span>DATE</span>
+          <strong id="passDate">----.--.--</strong>
+        </div>
+        <div class="pass-field pass-field-static">
+          <span>GATE</span>
+          <strong>BLUE-01</strong>
+        </div>
+      </div>
+      <div class="pass-perf" aria-hidden="true"></div>
+      <div class="pass-stub">
+        <div class="pass-barcode" aria-hidden="true"></div>
+        <div class="pass-stub-meta">
+          <span>COORD 00.00 / -273.15</span>
+          <span>NO RETURN TICKET</span>
+        </div>
+        <div id="passStamp" class="pass-stamp" aria-hidden="true">APPROVED<br>✧</div>
+      </div>
+      <button id="passButton" class="pass-button" type="button">ISSUE PASS</button>
+    </div>
+    <p class="entry-hint">黒い宇宙へ入るための、青い通行証。</p>
+  </div>
+  <div id="entryWave" class="halftone-wave" aria-hidden="true"></div>
+</div>
+
+<!-- ======= TRANSITION / THEME WAVE ======= -->
+<div id="transition" class="transition" hidden aria-hidden="true">
+  <div class="transition-bands"><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="transition-label">
+    <small id="transitionKicker">NOW ENTERING</small>
+    <strong id="transitionTitle">HOME</strong>
+    <span id="transitionSub"></span>
+  </div>
+  <div class="transition-scan"></div>
+</div>
+<div id="themeWave" class="halftone-wave theme-wave" hidden aria-hidden="true"></div>
+
+<!-- ======= SEARCH OVERLAY ======= -->
+<div id="searchOverlay" class="search-overlay" hidden>
+  <button id="searchClose" class="search-close" type="button" aria-label="Close search">✕</button>
+  <div class="search-box">
+    <label class="search-label" for="globalSearch">SEARCH THE VOID <small>サイト内検索</small></label>
+    <input id="globalSearch" type="search" placeholder="CHARACTER / TRACK / UPDATE" autocomplete="off">
+    <div id="searchResults" class="search-results"></div>
+  </div>
+</div>
+
+<!-- ======= HEADER ======= -->
+<header class="site-header">
+  <div class="header-row">
+    <button class="logo-pill" type="button" data-nav="home" aria-label="VOID BLUE home">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span class="logo-text">VOID<em>//</em>BLUE</span>
+      <span class="logo-sub">DEEP SPACE OBSERVATION RECORD</span>
+    </button>
+    <div class="header-actions">
+      <span class="header-clock" id="headerClock">--:--:--</span>
+      <button id="searchOpen" class="icon-pill" type="button" aria-label="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      </button>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle day and night">
+        <span class="theme-knob">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></svg>
+        </span>
+        <span class="theme-word" id="themeWord">NIGHT</span>
+      </button>
+    </div>
+  </div>
+  <div class="ticker-pill" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+  <button id="noticeBar" class="notice-bar" type="button" aria-expanded="false">
+    <span class="notice-tag">NOTICE</span>
+    <span class="notice-text">OBSERVATION LOG UPDATED<span class="notice-ja"> — 新しい観測記録が届いています</span></span>
+    <span class="notice-arrow">＋</span>
+  </button>
+  <div id="noticePanel" class="notice-panel" hidden>
+    <div class="notice-giant" aria-hidden="true">BLUE<br>SIGNAL</div>
+    <div class="notice-body">
+      <p class="notice-kicker">STATION NOTICE / 観測所からのお知らせ</p>
+      <p>深宇宙観測所「VOID//BLUE」では、黒い宇宙の底から届く青い信号を記録しています。キャラクターの記録、信号音の保管庫、更新ログを自由に巡ってください。</p>
+      <div class="notice-links">
+        <button type="button" data-nav="characters">CHARACTERS →</button>
+        <button type="button" data-nav="music">MUSIC →</button>
+        <button type="button" data-nav="update">UPDATE →</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ======= DOCK ======= -->
+<nav class="dock" aria-label="Main navigation">
+  <button type="button" class="dock-item is-active" data-nav="home">
+    <span class="dock-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-18 12 12)"/></svg></span>
+    <span class="dock-label">HOME</span>
+  </button>
+  <button type="button" class="dock-item" data-nav="characters">
+    <span class="dock-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></span>
+    <span class="dock-label">CHARA</span>
+  </button>
+  <button type="button" class="dock-item" data-nav="music">
+    <span class="dock-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></svg></span>
+    <span class="dock-label">MUSIC</span>
+  </button>
+  <button type="button" class="dock-item" data-nav="update">
+    <span class="dock-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/></svg></span>
+    <span class="dock-label">UPDATE</span>
+  </button>
+</nav>
+
+<main id="main">
+  <!-- ======= HOME ======= -->
+  <section class="view view-home is-active" data-view="home">
+    <div class="hero">
+      <div class="hero-stars" aria-hidden="true"></div>
+      <pre class="hero-sphere" id="heroSphere" aria-hidden="true"></pre>
+      <div class="hero-meta hero-meta-tl">SECTOR 00 — DEEP SPACE<br>OBSERVATION STATION</div>
+      <div class="hero-meta hero-meta-bl">SIGNAL : BLUE / STABLE<br>CREW : 02 OBSERVERS</div>
+      <div class="hero-meta hero-meta-br">SCROLL ↓<br>RECORD 001 — 002</div>
+      <div class="hero-vertical" aria-hidden="true">黒い宇宙、青い信号。</div>
+      <div class="hero-side-pill" aria-hidden="true"><span>OBSERVATION IN PROGRESS</span></div>
+
+      <button class="hero-char" id="heroChar" type="button" aria-label="Character quote"></button>
+      <div class="speech-bubble hero-bubble" id="heroBubble" hidden></div>
+
+      <h1 class="hero-title" aria-label="VOID BLUE">
+        <span class="hero-title-line line-void">VOID</span>
+        <span class="hero-title-line line-blue"><i>//</i>BLUE</span>
+      </h1>
+      <p class="hero-lead">DEEP SPACE OBSERVATION RECORD<br><small>深宇宙観測記録 — 黒と青の宇宙に漂う、小さな観測所の物語。</small></p>
+
+      <div class="hero-entrances">
+        <button type="button" class="entrance-card" data-nav="characters">
+          <span class="entrance-no">01</span>
+          <span class="entrance-name">CHARACTERS</span>
+          <span class="entrance-sub">観測員たちの記録</span>
+          <span class="entrance-arrow">→</span>
+        </button>
+        <button type="button" class="entrance-card" data-nav="music">
+          <span class="entrance-no">02</span>
+          <span class="entrance-name">MUSIC</span>
+          <span class="entrance-sub">信号音の保管庫</span>
+          <span class="entrance-arrow">→</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="home-update">
+      <div class="giant-outline" aria-hidden="true">UPDATE</div>
+      <div class="update-card">
+        <div class="update-card-head">
+          <span>RECENT LOG</span><span class="update-card-no">LOG / 03</span>
+        </div>
+        <div id="homeUpdateList"></div>
+        <button type="button" class="pill-button" data-nav="update">ALL UPDATES →</button>
+      </div>
+    </div>
+
+    <div class="home-index">
+      <p class="section-kicker">STATION INDEX <small>観測所の案内</small></p>
+      <div class="index-grid">
+        <button type="button" class="index-card cut-corner" data-nav="characters">
+          <span class="index-no">01</span><strong>CHARACTERS</strong>
+          <span>青い信号を追う観測員たち。押すとセリフ、OPEN FILEで詳細記録へ。</span>
+        </button>
+        <button type="button" class="index-card cut-corner" data-nav="music">
+          <span class="index-no">02</span><strong>MUSIC</strong>
+          <span>宇宙から届いた信号音の保管庫。検索・絞り込み・並び替え付き。</span>
+        </button>
+        <button type="button" class="index-card cut-corner" data-nav="update">
+          <span class="index-no">03</span><strong>UPDATE</strong>
+          <span>観測ログの全記録。新しい順に並んでいます。</span>
+        </button>
+        <button type="button" class="index-card cut-corner" id="replayEntryCard">
+          <span class="index-no">00</span><strong>ENTRY GATE</strong>
+          <span>入場演出をもう一度再生します。</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= CHARACTERS ======= -->
+  <section class="view view-characters" data-view="characters" hidden>
+    <div class="page-head">
+      <div class="giant-outline page-giant" aria-hidden="true">CHARACTERS</div>
+      <p class="section-kicker">OBSERVERS <small>観測員一覧</small></p>
+      <h2 class="page-title">CHARACTERS</h2>
+      <p class="page-lead">青い信号を追いかける観測員たち。画像を押すとセリフ、OPEN FILEで詳細記録が開きます。</p>
+    </div>
+
+    <div class="control-bar">
+      <label class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+        <input id="charSearch" type="search" placeholder="SEARCH NAME / ROLE" autocomplete="off">
+      </label>
+      <div class="filter-pills" id="charFilters" role="group" aria-label="Character filter"></div>
+      <div class="cols-toggle" role="group" aria-label="Column toggle">
+        <button type="button" data-cols="1">1 COL</button>
+        <button type="button" data-cols="2" class="is-active">2 COL</button>
+      </div>
+    </div>
+
+    <div class="featured" id="featured"></div>
+
+    <div class="slot-head">
+      <span>CREW SLOTS</span>
+      <span id="slotCount" class="slot-count"></span>
+    </div>
+    <div class="slot-grid" id="slotGrid" data-cols="2"></div>
+    <p class="empty-note" id="charEmpty" hidden>NO SIGNAL — 条件に合う観測員が見つかりません。</p>
+  </section>
+
+  <!-- ======= CHARACTER DETAIL ======= -->
+  <section class="view view-detail" data-view="detail" hidden>
+    <div id="detailRoot"></div>
+  </section>
+
+  <!-- ======= MUSIC ======= -->
+  <section class="view view-music" data-view="music" hidden>
+    <div class="page-head">
+      <div class="giant-outline page-giant" aria-hidden="true">SIGNAL</div>
+      <p class="section-kicker">SIGNAL ARCHIVE <small>信号音の保管庫</small></p>
+      <h2 class="page-title">MUSIC</h2>
+      <p class="page-lead">宇宙の底から届いた音の記録。再生したまま他の画面へ移動できます。</p>
+    </div>
+
+    <div class="player-stage">
+      <div class="disc-wrap" aria-hidden="true">
+        <div class="disc" id="disc">
+          <span class="disc-ring r1"></span><span class="disc-ring r2"></span><span class="disc-ring r3"></span>
+          <span class="disc-core">✧</span>
+          <span class="disc-satellite"></span>
+        </div>
+        <div class="disc-orbit"></div>
+      </div>
+      <div class="player-card cut-corner">
+        <div class="player-card-head">
+          <span id="playerCategory">SIGNAL</span>
+          <span id="playerState">STANDBY</span>
+        </div>
+        <h3 id="playerTitle">SELECT A SIGNAL</h3>
+        <p id="playerDesc">下のリストから曲を選ぶと、観測所のスピーカーから信号音が流れます。</p>
+        <div class="waveform" id="waveform" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"></div>
+        <div class="player-times"><span id="timeNow">0:00</span><span id="timeTotal">0:00</span></div>
+        <div class="player-controls">
+          <button type="button" id="shuffleBtn" class="ctl-small" aria-label="Shuffle" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l10 10h4M3 17h4l2.5-2.5M14.5 9.5 17 7h4M18.5 4.5 21 7l-2.5 2.5M18.5 14.5 21 17l-2.5 2.5"/></svg>
+          </button>
+          <button type="button" id="prevBtn" class="ctl-mid" aria-label="Previous track">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5l-9 7 9 7z"/></svg>
+          </button>
+          <button type="button" id="playBtn" class="ctl-play" aria-label="Play or pause">
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+          </button>
+          <button type="button" id="nextBtn" class="ctl-mid" aria-label="Next track">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l9 7-9 7z"/></svg>
+          </button>
+          <button type="button" id="repeatBtn" class="ctl-small" aria-label="Repeat" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3l4 4-4 4M21 7H8a5 5 0 0 0-5 5M7 21l-4-4 4-4M3 17h13a5 5 0 0 0 5-5"/></svg>
+          </button>
+        </div>
+        <label class="volume-row">
+          <span>VOL</span>
+          <input id="volumeRange" type="range" min="0" max="100" value="70">
+        </label>
+      </div>
+    </div>
+
+    <div class="control-bar">
+      <label class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+        <input id="trackSearch" type="search" placeholder="SEARCH TRACK" autocomplete="off">
+      </label>
+      <div class="filter-pills" id="trackFilters" role="group" aria-label="Track filter"></div>
+      <button type="button" id="sortToggle" class="sort-toggle">NEWEST ↓</button>
+    </div>
+    <div class="track-list" id="trackList"></div>
+    <p class="empty-note" id="trackEmpty" hidden>NO SIGNAL — 条件に合う曲が見つかりません。</p>
+  </section>
+
+  <!-- ======= UPDATE ======= -->
+  <section class="view view-update" data-view="update" hidden>
+    <div class="update-column">
+      <div class="update-pill-head">
+        <span>UPDATE LOG</span><span>更新ログ</span>
+      </div>
+      <h2 class="page-title update-title">UPDATE</h2>
+      <p class="page-lead">観測所の記録は、新しい順にここへ積み重なっていきます。</p>
+      <div id="updateList"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-giant" aria-hidden="true">VOID//BLUE</div>
+    <div class="footer-row">
+      <span>© 2026 PANDA — ぱんだ</span>
+      <span>DEEP SPACE OBSERVATION RECORD</span>
+      <button type="button" id="replayEntryFooter">REPLAY ENTRY ✧</button>
+    </div>
+  </footer>
+</main>
+
+<!-- ======= MINI PLAYER ======= -->
+<div id="miniPlayer" class="mini-player" hidden>
+  <button type="button" class="mini-disc" id="miniOpen" aria-label="Open music player"><span>✧</span></button>
+  <div class="mini-info">
+    <strong id="miniTitle">—</strong>
+    <span id="miniState">STANDBY</span>
+    <div class="mini-progress"><span id="miniProgressBar"></span></div>
+  </div>
+  <button type="button" id="miniPlay" class="mini-play" aria-label="Play or pause">
+    <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+    <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+  </button>
+  <button type="button" id="miniClose" class="mini-close" aria-label="Close mini player">✕</button>
+</div>
+
+<script src="script.js?v=1"></script>
+</body>
+</html>
